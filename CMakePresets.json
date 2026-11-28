@@ -1,0 +1,270 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "msvc-windows",
+            "description": "Visual Studio",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "installDir": "${sourceDir/install",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "cl.exe"
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            }
+        },
+        {
+            "name": "msvc-x64-debug-windows",
+            "displayName": "msvc-x64-debug",
+            "description": "Visual Studio",
+            "inherits": "msvc-windows",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "msvc-x64-release-windows",
+            "displayName": "msvc-x64-release",
+            "description": "Visual Studio",
+            "inherits": "msvc-windows",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "msvc-x86-debug-windows",
+            "displayName": "msvc-x64-debug",
+            "description": "Visual Studio",
+            "inherits": "msvc-windows",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "msvc-x86-release-windows",
+            "displayName": "msvc-x64-release",
+            "description": "Visual Studio",
+            "inherits": "msvc-windows",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "msvc-sccache-windows",
+            "description": "Visual Studio | Need Sccache",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "installDir": "${sourceDir}/install",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "cl.exe",
+                "CMAKE_CXX_COMPILER_LAUNCHER": "sccache"
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            }
+        },
+        {
+            "name": "msvc-x64-debug-sccache-windows",
+            "displayName": "msvc-x64-debug-sccache-windows",
+            "description": "Visual Studio | Nedd Sccache",
+            "inherits": "msvc-sccache-windows",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "msvc-x64-release-sccache-windows",
+            "displayName": "msvc-x64-release-sccache-windows",
+            "description": "Visual Studio | Nedd Sccache",
+            "inherits": "msvc-sccache-windows",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "msvc-x86-debug-sccache-windows",
+            "displayName": "msvc-x86-debug-sccache-windows",
+            "description": "Visual Studio | Nedd Sccache",
+            "inherits": "msvc-sccache-windows",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "msvc-x86-release-sccache-windows",
+            "displayName": "msvc-x86-release-sccache-windows",
+            "description": "Visual Studio | Nedd Sccache",
+            "inherits": "msvc-sccache-windows",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "msys2-ucrt64-clang",
+            "hidden": true,
+            "description": "MSYS2 UCRT64 Clang",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "installDir": "${sourceDir}/install",
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
+                "MSYS2_UCRT64_COMPILER_KIND": "clang"
+            },
+            "toolchainFile": "${sourceDir}/cmake/toolchains/msys2-ucrt64.cmake",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            }
+        },
+        {
+            "name": "msys2-ucrt64-clang-x64-debug-windows",
+            "displayName": "msys2-ucrt64-clang-x64-debug-windows",
+            "description": "MSYS2 UCRT64 Clang",
+            "inherits": "msys2-ucrt64-clang",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "msys2-ucrt64-clang-x64-release-windows",
+            "displayName": "msys2-ucrt64-clang-x64-release-windows",
+            "description": "MSYS2 UCRT64 Clang",
+            "inherits": "msys2-ucrt64-clang",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "msys2-ucrt64-clang-sccache",
+            "hidden": true,
+            "description": "MSYS2 UCRT64 Clang | Nedd Sccache",
+            "inherits": "msys2-ucrt64-clang",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER_LAUNCHER": "sccache"
+            }
+        },
+        {
+            "name": "msys2-ucrt64-clang-x64-debug-sccache-windows",
+            "displayName": "msys2-ucrt64-clang-x64-debug-sccache-windows",
+            "description": "MSYS2 UCRT64 Clang | Need Sccache",
+            "inherits": "msys2-ucrt64-clang-sccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "msys2-ucrt64-clang-x64-release-sccache-windows",
+            "displayName": "msys2-ucrt64-clang-x64-release-sccache-windows",
+            "description": "MSYS2 UCRT64 Clang | Need Sccache",
+            "inherits": "msys2-ucrt64-clang-sccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "msys2-ucrt64-clang-ccache",
+            "hidden": true,
+            "description": "MSYS2 UCRT64 Clang | Nedd Ccache",
+            "inherits": "msys2-ucrt64-clang",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER_LAUNCHER": "ccache"
+            }
+        },
+        {
+            "name": "msys2-ucrt64-clang-x64-debug-ccache-windows",
+            "displayName": "msys2-ucrt64-clang-x64-debug-ccache-windows",
+            "description": "MSYS2 UCRT64 Clang | Need Ccache",
+            "inherits": "msys2-ucrt64-clang-ccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "msys2-ucrt64-clang-x64-release-ccache-windows",
+            "displayName": "msys2-ucrt64-clang-x64-release-ccache-windows",
+            "description": "MSYS2 UCRT64 Clang | Need Ccache",
+            "inherits": "msys2-ucrt64-clang-ccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "msvc-x64-debug",
+            "description": "",
+            "displayName": "",
+            "configurePreset": "msvc-x64-debug-windows"
+        },
+        {
+            "name": "msys2-ucrt64-clang-release",
+            "description": "",
+            "displayName": "",
+            "configurePreset": "msys2-ucrt64-clang-x64-release-windows"
+        }
+    ]
+}

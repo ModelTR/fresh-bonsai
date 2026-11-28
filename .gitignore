@@ -1,3 +1,6 @@
+log
+build
+
 # Prerequisites
 *.d
 
@@ -53,3 +56,5 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+AGENTS.md
