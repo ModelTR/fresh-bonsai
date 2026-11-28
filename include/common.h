@@ -1,3 +1,14 @@
+/**
+ * @file common.h
+ * @author ModelTR(mxtian_ran@163.com)
+ * @brief A simple benchmark using ubench framework
+ * @version 0.1
+ * @date 2026-11-26
+ * 
+ * @copyright MIT License
+ * 
+ */
+
 #pragma once
 
 #include "xoshiro256plusplus.h"

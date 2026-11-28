@@ -58,3 +58,6 @@ dkms.conf
 *.dwo
 
 AGENTS.md
+
+# ubench benchmark output
+ubench_results.csv

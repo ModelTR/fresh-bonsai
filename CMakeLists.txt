@@ -50,7 +50,13 @@ if(NOT DEFINED FRESH_BONSAI_VERSION)
 endif()
 
 file(GLOB SRC_FILES src/*.c src/*.cpp)
+
+# Root-level *.c files are shared implementation code.  main.c is the
+# application entry point and must never be shared: quick-bench supplies its
+# own main through UBENCH_MAIN(), so pulling main.c into both targets would
+# produce "multiple definition of `main'".
 file(GLOB CORE_FILES *.c)
+list(REMOVE_ITEM CORE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/main.c")
 
 set(CMAKE_C_STANDARD 17)
 
@@ -66,7 +72,7 @@ target_include_directories(fresh-bonsai PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 target_compile_features(fresh-bonsai PRIVATE c_std_11)
-target_compile_definitions(fresh-bonsai PRIVATE "CBONSAI_VERSION=\"${FRESH_BONSAI_VERSION}\"")
+target_compile_definitions(fresh-bonsai PRIVATE "FRESH_BONSAI_VERSION=\"${FRESH_BONSAI_VERSION}\"")
 
 if(MSVC)
 	target_compile_definitions(fresh-bonsai PRIVATE _CRT_SECURE_NO_WARNINGS)
@@ -113,3 +119,44 @@ CPMAddPackage(
 )
 
 target_link_libraries(fresh-bonsai PRIVATE ncurses::ncursesw ncurses::panelw)
+
+# --- Quick Benchmakr --------------------------------------------------------
+
+add_executable(quick-bench
+    benchmark/quick_bench.c
+	${CORE_FILES} ${SRC_FILES}
+    )
+
+target_include_directories(quick-bench PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+target_compile_features(quick-bench PRIVATE c_std_11)
+
+CPMAddPackage(
+  NAME ubench
+  GIT_REPOSITORY https://gh-proxy.com/https://github.com/sheredom/ubench.h.git
+  GIT_TAG bd1e82513444d24d6020d8d0acf95fd11b37cab8
+  GIT_SHALLOW FALSE
+  DOWNLOAD_ONLY YES
+)
+
+add_library(ubench INTERFACE)
+add_library(ubench::ubench ALIAS ubench)
+target_include_directories(ubench INTERFACE "${ubench_SOURCE_DIR}")
+
+if(MSVC)
+	target_compile_definitions(quick-bench PRIVATE _CRT_SECURE_NO_WARNINGS)
+	target_compile_options(quick-bench PRIVATE /W3)
+else()
+	target_compile_options(quick-bench PRIVATE
+		-Wall -Wextra -Wshadow -Wpointer-arith -Wcast-qual -pedantic)
+endif()
+
+if(MINGW)
+  target_compile_options(ubench INTERFACE
+    -include "${CMAKE_CURRENT_SOURCE_DIR}/benchmark/ubench_mingw_shim.h")
+endif()
+
+target_link_libraries(quick-bench PRIVATE ubench::ubench ncurses::ncursesw ncurses::panelw)
