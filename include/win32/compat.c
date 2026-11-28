@@ -9,13 +9,6 @@
  * 
  */
 
-/**
- * MSVC compatibility layer: getopt_long() and wcwidth().
- *
- * getopt_long() implements the GNU subset cbonsai relies on: long options with
- * required arguments, short option clusters, "--" termination, and the
- * leading ':' in optstring (report a missing argument as ':', not '?').
- */
 #include "compat.h"
 
 #include <string.h>
