@@ -1,11 +1,14 @@
-/*
- * Small Windows compatibility layer for cbonsai.
- *
- * Provides the parts of <getopt.h> and <wchar.h> that the program
- * uses but the Microsoft CRT does not ship: getopt_long() and wcwidth().
- * Compiled for every Windows target: MinGW lacks wcwidth() too, MSVC also
- * lacks getopt_long().
+/**
+ * @file compact.c
+ * @author ModelTR(mxtian_ran@163.com)
+ * @brief
+ * @version 0.1
+ * @date 2026-11-26
+ * 
+ * @copyright MIT License
+ * 
  */
+
 #ifndef CBONSAI_WIN32_COMPAT_H
 #define CBONSAI_WIN32_COMPAT_H
 
@@ -45,4 +48,4 @@ int getopt_long(int argc, char *const argv[], const char *optstring,
 /* <wchar.h>: neither the UCRT nor MinGW declares wcwidth(). */
 int wcwidth(wchar_t wc);
 
-#endif /* CBONSAI_WIN32_COMPAT_H */
+#endif

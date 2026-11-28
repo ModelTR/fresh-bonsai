@@ -1,4 +1,15 @@
-/*
+/**
+ * @file compact.c
+ * @author ModelTR(mxtian_ran@163.com)
+ * @brief
+ * @version 0.1
+ * @date 2026-11-26
+ * 
+ * @copyright MIT License
+ * 
+ */
+
+/**
  * MSVC compatibility layer: getopt_long() and wcwidth().
  *
  * getopt_long() implements the GNU subset cbonsai relies on: long options with
