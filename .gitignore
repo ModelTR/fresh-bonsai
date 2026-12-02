@@ -61,3 +61,10 @@ AGENTS.md
 
 # ubench benchmark output
 ubench_results.csv
+
+# benchkit benchmark output
+benchmark/bench_logs/
+
+# Python bytecode
+__pycache__/
+*.pyc
