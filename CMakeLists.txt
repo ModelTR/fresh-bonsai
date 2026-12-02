@@ -50,11 +50,23 @@ if(NOT DEFINED FRESH_BONSAI_VERSION)
 endif()
 
 file(GLOB SRC_FILES src/*.c src/*.cpp)
+# src/xoshiro256plusplus.c 与 third_party/xoshiro256plusplus/src/ 是同一份实现。
+# fresh-bonsai / quick-bench 统一用 vendored 版本（XOSHIRO256PP_SOURCE），
+# 这里把它从 glob 结果里移除，避免同名符号重复定义。
+list(REMOVE_ITEM SRC_FILES
+	"${CMAKE_CURRENT_SOURCE_DIR}/src/xoshiro256plusplus.c")
 
-# Root-level *.c files are shared implementation code.  main.c is the
-# application entry point and must never be shared: quick-bench supplies its
-# own main through UBENCH_MAIN(), so pulling main.c into both targets would
-# produce "multiple definition of `main'".
+set(THIRD_PARTY "third_party")
+set(XOSHIRO256PP_ROOT
+    "${CMAKE_CURRENT_SOURCE_DIR}/${THIRD_PARTY}/xoshiro256plusplus")
+
+set(XOSHIRO256PP_SOURCE_DIR
+    "${XOSHIRO256PP_ROOT}/src")
+
+set(XOSHIRO256PP_SOURCE
+    "${XOSHIRO256PP_SOURCE_DIR}/xoshiro256plusplus.c")
+
+# main.c is the application entry point and must never be shared
 file(GLOB CORE_FILES *.c)
 list(REMOVE_ITEM CORE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/main.c")
 
@@ -66,10 +78,13 @@ set(CMAKE_C_EXTENSIONS OFF)
 add_executable(fresh-bonsai 
     main.c
     ${CORE_FILES} ${SRC_FILES}
+	${XOSHIRO256PP_SOURCE}
     )
 target_include_directories(fresh-bonsai PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${CMAKE_CURRENT_SOURCE_DIR}/src
+	${XOSHIRO256PP_ROOT}
+    ${XOSHIRO256PP_ROOT}/include
 )
 target_compile_features(fresh-bonsai PRIVATE c_std_11)
 target_compile_definitions(fresh-bonsai PRIVATE "FRESH_BONSAI_VERSION=\"${FRESH_BONSAI_VERSION}\"")
@@ -95,7 +110,7 @@ endif()
 find_package(ncurses 6.6 CONFIG QUIET)
 if(NOT ncurses_FOUND)
 	# Most MSYS2/MinGW ncurses installs ship the libraries and headers but no
-	# ncursesConfig.cmake.  Export the existing installation as a CONFIG
+	# ncursesConfig.cmake. Export the existing installation as a CONFIG
 	# package instead of requiring a separately built wrapper.
 	include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/ncurses/NcursesLocalPackage.cmake")
 	fresh_bonsai_export_ncurses_package(FRESH_BONSAI_NCURSES_PACKAGE_DIR)
@@ -125,11 +140,14 @@ target_link_libraries(fresh-bonsai PRIVATE ncurses::ncursesw ncurses::panelw)
 add_executable(quick-bench
     benchmark/quick_bench.c
 	${CORE_FILES} ${SRC_FILES}
+	${XOSHIRO256PP_SOURCE}
     )
 
 target_include_directories(quick-bench PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${CMAKE_CURRENT_SOURCE_DIR}/src
+	${XOSHIRO256PP_ROOT}
+    ${XOSHIRO256PP_ROOT}/include
 )
 
 target_compile_features(quick-bench PRIVATE c_std_11)
@@ -160,3 +178,26 @@ if(MINGW)
 endif()
 
 target_link_libraries(quick-bench PRIVATE ubench::ubench ncurses::ncursesw ncurses::panelw)
+
+# --- benchkit micro-benchmarks ---------------------------------------------
+
+option(FRESH_BONSAI_BUILD_BENCHMARKS "Build the benchkit benchmark suite" ON)
+
+if(FRESH_BONSAI_BUILD_BENCHMARKS)
+	if(MSVC)
+		message(STATUS "benchkit benchmarks skipped: MSVC has no --wrap support")
+	else()
+		set(BENCHKIT_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/${THIRD_PARTY}/benchkit")
+		add_library(benchkit_core INTERFACE)
+		target_include_directories(benchkit_core INTERFACE
+			"${BENCHKIT_SOURCE_DIR}/include"
+			${XOSHIRO256PP_ROOT}
+    		${XOSHIRO256PP_ROOT}/include
+			)
+		if(UNIX)
+			target_link_libraries(benchkit_core INTERFACE m)
+		endif()
+		include("${BENCHKIT_SOURCE_DIR}/cmake/benchkit.cmake")
+		add_subdirectory(benchmark)
+	endif()
+endif()
