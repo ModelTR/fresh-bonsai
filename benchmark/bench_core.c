@@ -43,7 +43,9 @@
 
 #define BENCH_SEED 12345ULL
 
-static struct Config g_conf;
+static Context g_ctx;
+#define g_conf (g_ctx.conf)
+static uint64_t g_grid[TREE_CANVAS_ROW * TREE_CANVAS_COLUMN];
 
 static void core_configure(void) {
 	static char *leaves[] = {"&", "#", "%%", "@", "$"};
@@ -55,8 +57,13 @@ static void core_configure(void) {
 	g_conf.colors[2] = 10;
 	g_conf.colors[3] = 11;
 	g_conf.leaves_sz = 5;
-	for (int i = 0; i < g_conf.leaves_sz; ++i)
-		g_conf.leaves[i] = leaves[i];
+	for (int i = 0; i < g_conf.leaves_sz; ++i) {
+		strncpy(g_conf.leaves[i], leaves[i], sizeof(g_conf.leaves[i]) - 1);
+		g_conf.leaves[i][sizeof(g_conf.leaves[i]) - 1] = '\0';
+	}
+	g_ctx.lggrid = g_grid;
+	g_ctx.quene = NULL;
+	g_conf.render_step = 0;
 	xoshiro256plusplus_seed(BENCH_SEED);
 }
 /** 
@@ -178,9 +185,8 @@ B63_BENCHMARK(deltas_dead, n) {
 B63_BENCHMARK(choose_str_trunk, n) {
 	int64_t acc = 0;
 	for (int64_t i = 0; i < n; ++i) {
-		char *s = choose_str(&g_conf, TRUNK, 16, 1, 0);
+		const char *s = choose_str(&g_conf, TRUNK, 16, 1, 0);
 		acc += (int64_t)(unsigned char)s[0];
-		free(s);
 	}
 	B63_KEEP(acc);
 }
@@ -188,9 +194,8 @@ B63_BENCHMARK(choose_str_trunk, n) {
 B63_BENCHMARK(choose_str_dying, n) {
 	int64_t acc = 0;
 	for (int64_t i = 0; i < n; ++i) {
-		char *s = choose_str(&g_conf, DYING, 2, 0, 1);
+		const char *s = choose_str(&g_conf, DYING, 2, 0, 1);
 		acc += (int64_t)(unsigned char)s[0];
-		free(s);
 	}
 	B63_KEEP(acc);
 }
@@ -198,18 +203,21 @@ B63_BENCHMARK(choose_str_dying, n) {
 B63_BENCHMARK(choose_str_dead, n) {
 	int64_t acc = 0;
 	for (int64_t i = 0; i < n; ++i) {
-		char *s = choose_str(&g_conf, DEAD, 1, 0, 0);
+		const char *s = choose_str(&g_conf, DEAD, 1, 0, 0);
 		acc += (int64_t)(unsigned char)s[0];
-		free(s);
 	}
 	B63_KEEP(acc);
 }
 
-B63_BENCHMARK(whole_program_, n){
-	uint64_t acc = 0;
+B63_BENCHMARK(whole_program_, n) {
+	int64_t acc = 0;
 	for (int64_t i = 0; i < n; ++i) {
-		int done_run = run(0);
-		acc += 1;
+		xoshiro256plusplus_seed(BENCH_SEED);
+		g_conf.life_start = TREE_CANVAS_ROW;
+		/* run() is the interactive UI entry point and blocks on input; the
+		 * growth path is what whole-program timing needs to cover. */
+		(void)grow_tree(&g_ctx, 0);
+		acc += g_ctx.counters.branches + g_ctx.counters.growth_steps;
 	}
 	B63_KEEP(acc);
 }

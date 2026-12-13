@@ -55,9 +55,11 @@
 
 static SCREEN *g_screen;
 static FILE *g_null;
-static struct Config g_conf;
-static struct NcursesObjects g_objs;
-static struct Counters g_counters;
+static Context g_ctx;
+#define g_conf (g_ctx.conf)
+#define g_objs (g_ctx.nobjs)
+#define g_counters (g_ctx.counters)
+static uint64_t g_grid[TREE_CANVAS_ROW * TREE_CANVAS_COLUMN];
 
 static int ui_setup(void) {
 	setlocale(LC_ALL, "");
@@ -102,17 +104,26 @@ static void ui_configure(void) {
 	g_conf.colors[2] = 10;
 	g_conf.colors[3] = 11;
 	g_conf.leaves_sz = 5;
-	for (int i = 0; i < g_conf.leaves_sz; ++i)
-		g_conf.leaves[i] = leaves[i];
+	for (int i = 0; i < g_conf.leaves_sz; ++i) {
+		strncpy(g_conf.leaves[i], leaves[i], sizeof(g_conf.leaves[i]) - 1);
+		g_conf.leaves[i][sizeof(g_conf.leaves[i]) - 1] = '\0';
+	}
 
 	set_base_geometry(&g_conf);
 	g_conf.growth_height = g_conf.base_origin_Y;
+
+	/* Benchmarks grow into a caller-owned grid and have no renderer thread,
+	 * so disable snapshot pushes (render_step 0) instead of filling the queue
+	 * and spinning forever. */
+	g_ctx.lggrid = g_grid;
+	g_ctx.quene = NULL;
+	g_conf.render_step = 0;
 }
 
 /// @brief Ensuring windows is existing
 static void ensure_windows(void) {
 	if (g_objs.tree_win == NULL)
-		draw_wins(&g_conf, &g_objs);
+		draw_wins(&g_ctx);
 }
 
 /**
@@ -123,9 +134,9 @@ B63_BASELINE(frame_40x120, n) {
 	int64_t acc = 0;
 	for (int64_t i = 0; i < n; ++i) {
 		xoshiro256plusplus_seed(BENCH_SEED);
-		g_conf.life_start = 32;
-		draw_wins(&g_conf, &g_objs);
-		grow_tree(&g_conf, &g_objs, &g_counters, 0);
+		g_conf.life_start = TREE_CANVAS_ROW;
+		draw_wins(&g_ctx);
+		grow_tree(&g_ctx, 0);
 		acc += g_counters.branches + g_counters.shoots;
 	}
 	B63_KEEP(acc);
@@ -140,7 +151,7 @@ B63_BASELINE(frame_40x120, n) {
 B63_BENCHMARK(draw_wins_only, n) {
 	int64_t acc = 0;
 	for (int64_t i = 0; i < n; ++i) {
-		draw_wins(&g_conf, &g_objs);
+		draw_wins(&g_ctx);
 		acc += (int64_t)(intptr_t)g_objs.tree_win;
 	}
 	B63_KEEP(acc);
@@ -164,8 +175,7 @@ B63_BENCHMARK(choose_color_trunk, n) {
 	ensure_windows();
 	int64_t acc = 0;
 	for (int64_t i = 0; i < n; ++i) {
-		choose_color(TRUNK, g_objs.tree_win);
-		acc++;
+		acc += (int64_t)choose_color(TRUNK, 0, 0);
 	}
 	B63_KEEP(acc);
 }
@@ -182,7 +192,7 @@ B63_BENCHMARK(choose_color_trunk, n) {
 		for (int64_t i = 0; i < n; ++i) {                                      \
 			xoshiro256plusplus_seed(BENCH_SEED);                               \
 			B63_SUSPEND { werase(g_objs.tree_win); }                           \
-			grow_tree(&g_conf, &g_objs, &g_counters, 0);                       \
+			grow_tree(&g_ctx, 0);                                              \
 			acc += g_counters.branches;                                        \
 		}                                                                      \
 		B63_KEEP(acc);                                                         \

@@ -59,3 +59,24 @@ family `lpe:cache-references`, `lpe:cache-misses`, `lpe:branches`,
 - PMU counters are Linux-only (b63 has no Windows PMU backend); the report says
   so instead of failing.
 - Latency percentiles are distributions of per-epoch means (a b63 limit).
+
+## End-to-end render benchmark
+
+`e2e/run_benchmark.py` measures one real process per sample: it starts
+`fresh-bonsai -p --seed N` under a Windows ConPTY and times spawn → exit. The
+`-p` flag skips the TUI and the live animation, renders the finished tree once
+and exits, so the wall clock covers process start, ncurses initialisation and
+one full render.
+
+```bash
+python benchmark/e2e/run_benchmark.py   # 120 samples -> benchmark/e2e/BENCHMARK.md
+```
+
+Counters match the cbonsai benchmark: wall, CPU user/system, peak working set,
+private bytes, peak pagefile, page faults, I/O bytes and operation counts,
+context switches, threads, handles and the ConPTY output size. Raw samples are
+written in benchkit's b63 format and analysed with
+`third_party/benchkit/tools/benchstats.py`; raw samples and statistics are
+embedded into the single `benchmark/e2e/BENCHMARK.md` report.
+
+Requirements: `pip install pywinpty psutil`.

@@ -2,200 +2,37 @@
     "version": 6,
     "configurePresets": [
         {
-            "name": "msvc-windows",
-            "description": "Visual Studio",
+            "name": "msvc-ninja",
+            "description": "Visual Studio | Ninja",
             "hidden": true,
             "generator": "Ninja",
-            "binaryDir": "${sourceDir}/build",
-            "installDir": "${sourceDir/install",
-            "cacheVariables": {
-                "CMAKE_C_COMPILER": "cl.exe"
-            },
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install",
             "condition": {
                 "type": "equals",
                 "lhs": "${hostSystemName}",
                 "rhs": "Windows"
-            }
-        },
-        {
-            "name": "msvc-x64-debug-windows",
-            "displayName": "msvc-x64-debug",
-            "description": "Visual Studio",
-            "inherits": "msvc-windows",
-            "architecture": {
-                "value": "x64",
-                "strategy": "external"
             },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Debug"
-            }
-        },
-        {
-            "name": "msvc-x64-release-windows",
-            "displayName": "msvc-x64-release",
-            "description": "Visual Studio",
-            "inherits": "msvc-windows",
-            "architecture": {
-                "value": "x64",
-                "strategy": "external"
-            },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release"
-            }
-        },
-        {
-            "name": "msvc-x86-debug-windows",
-            "displayName": "msvc-x64-debug",
-            "description": "Visual Studio",
-            "inherits": "msvc-windows",
-            "architecture": {
-                "value": "x86",
-                "strategy": "external"
-            },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Debug"
-            }
-        },
-        {
-            "name": "msvc-x86-release-windows",
-            "displayName": "msvc-x64-release",
-            "description": "Visual Studio",
-            "inherits": "msvc-windows",
-            "architecture": {
-                "value": "x86",
-                "strategy": "external"
-            },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release"
-            }
-        },
-        {
-            "name": "msvc-sccache-windows",
-            "description": "Visual Studio | Need Sccache",
-            "hidden": true,
-            "generator": "Ninja",
-            "binaryDir": "${sourceDir}/build",
-            "installDir": "${sourceDir}/install",
             "cacheVariables": {
                 "CMAKE_C_COMPILER": "cl.exe",
-                "CMAKE_CXX_COMPILER_LAUNCHER": "sccache"
-            },
-            "condition": {
-                "type": "equals",
-                "lhs": "${hostSystemName}",
-                "rhs": "Windows"
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "FRESH_BONSAI_BUILD_BENCHMARKS": "OFF"
             }
         },
         {
-            "name": "msvc-x64-debug-sccache-windows",
-            "displayName": "msvc-x64-debug-sccache-windows",
-            "description": "Visual Studio | Nedd Sccache",
-            "inherits": "msvc-sccache-windows",
-            "architecture": {
-                "value": "x64",
-                "strategy": "external"
-            },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Debug"
-            }
-        },
-        {
-            "name": "msvc-x64-release-sccache-windows",
-            "displayName": "msvc-x64-release-sccache-windows",
-            "description": "Visual Studio | Nedd Sccache",
-            "inherits": "msvc-sccache-windows",
-            "architecture": {
-                "value": "x64",
-                "strategy": "external"
-            },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release"
-            }
-        },
-        {
-            "name": "msvc-x86-debug-sccache-windows",
-            "displayName": "msvc-x86-debug-sccache-windows",
-            "description": "Visual Studio | Nedd Sccache",
-            "inherits": "msvc-sccache-windows",
-            "architecture": {
-                "value": "x86",
-                "strategy": "external"
-            },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Debug"
-            }
-        },
-        {
-            "name": "msvc-x86-release-sccache-windows",
-            "displayName": "msvc-x86-release-sccache-windows",
-            "description": "Visual Studio | Nedd Sccache",
-            "inherits": "msvc-sccache-windows",
-            "architecture": {
-                "value": "x86",
-                "strategy": "external"
-            },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release"
-            }
-        },
-        {
-            "name": "msys2-ucrt64-clang",
+            "name": "msvc-ninja-sccache",
+            "description": "Visual Studio | Ninja | sccache",
             "hidden": true,
-            "description": "MSYS2 UCRT64 Clang",
-            "generator": "Ninja",
-            "binaryDir": "${sourceDir}/build",
-            "installDir": "${sourceDir}/install",
-            "cacheVariables": {
-                "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
-                "MSYS2_UCRT64_COMPILER_KIND": "clang"
-            },
-            "toolchainFile": "${sourceDir}/cmake/toolchains/msys2-ucrt64.cmake",
-            "condition": {
-                "type": "equals",
-                "lhs": "${hostSystemName}",
-                "rhs": "Windows"
-            }
-        },
-        {
-            "name": "msys2-ucrt64-clang-x64-debug-windows",
-            "displayName": "msys2-ucrt64-clang-x64-debug-windows",
-            "description": "MSYS2 UCRT64 Clang",
-            "inherits": "msys2-ucrt64-clang",
-            "architecture": {
-                "value": "x64",
-                "strategy": "external"
-            },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Debug"
-            }
-        },
-        {
-            "name": "msys2-ucrt64-clang-x64-release-windows",
-            "displayName": "msys2-ucrt64-clang-x64-release-windows",
-            "description": "MSYS2 UCRT64 Clang",
-            "inherits": "msys2-ucrt64-clang",
-            "architecture": {
-                "value": "x64",
-                "strategy": "external"
-            },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release"
-            }
-        },
-        {
-            "name": "msys2-ucrt64-clang-sccache",
-            "hidden": true,
-            "description": "MSYS2 UCRT64 Clang | Nedd Sccache",
-            "inherits": "msys2-ucrt64-clang",
+            "inherits": "msvc-ninja",
             "cacheVariables": {
                 "CMAKE_C_COMPILER_LAUNCHER": "sccache"
             }
         },
         {
-            "name": "msys2-ucrt64-clang-x64-debug-sccache-windows",
-            "displayName": "msys2-ucrt64-clang-x64-debug-sccache-windows",
-            "description": "MSYS2 UCRT64 Clang | Need Sccache",
-            "inherits": "msys2-ucrt64-clang-sccache",
+            "name": "msvc-x64-debug-ninja",
+            "displayName": "msvc-x64-debug-ninja",
+            "description": "fresh-bonsai",
+            "inherits": "msvc-ninja",
             "architecture": {
                 "value": "x64",
                 "strategy": "external"
@@ -205,10 +42,23 @@
             }
         },
         {
-            "name": "msys2-ucrt64-clang-x64-release-sccache-windows",
-            "displayName": "msys2-ucrt64-clang-x64-release-sccache-windows",
-            "description": "MSYS2 UCRT64 Clang | Need Sccache",
-            "inherits": "msys2-ucrt64-clang-sccache",
+            "name": "msvc-x64-debug-ninja-sccache",
+            "displayName": "msvc-x64-debug-ninja-sccache",
+            "description": "fresh-bonsai",
+            "inherits": "msvc-ninja-sccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "msvc-x64-release-ninja",
+            "displayName": "msvc-x64-release-ninja",
+            "description": "fresh-bonsai",
+            "inherits": "msvc-ninja",
             "architecture": {
                 "value": "x64",
                 "strategy": "external"
@@ -218,19 +68,268 @@
             }
         },
         {
-            "name": "msys2-ucrt64-clang-ccache",
-            "hidden": true,
-            "description": "MSYS2 UCRT64 Clang | Nedd Ccache",
-            "inherits": "msys2-ucrt64-clang",
+            "name": "msvc-x64-release-ninja-sccache",
+            "displayName": "msvc-x64-release-ninja-sccache",
+            "description": "fresh-bonsai",
+            "inherits": "msvc-ninja-sccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
             "cacheVariables": {
-                "CMAKE_C_COMPILER_LAUNCHER": "ccache"
+                "CMAKE_BUILD_TYPE": "Release"
             }
         },
         {
-            "name": "msys2-ucrt64-clang-x64-debug-ccache-windows",
-            "displayName": "msys2-ucrt64-clang-x64-debug-ccache-windows",
-            "description": "MSYS2 UCRT64 Clang | Need Ccache",
-            "inherits": "msys2-ucrt64-clang-ccache",
+            "name": "msvc-x86-debug-ninja",
+            "displayName": "msvc-x86-debug-ninja",
+            "description": "fresh-bonsai",
+            "inherits": "msvc-ninja",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "msvc-x86-debug-ninja-sccache",
+            "displayName": "msvc-x86-debug-ninja-sccache",
+            "description": "fresh-bonsai",
+            "inherits": "msvc-ninja-sccache",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "msvc-x86-release-ninja",
+            "displayName": "msvc-x86-release-ninja",
+            "description": "fresh-bonsai",
+            "inherits": "msvc-ninja",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "msvc-x86-release-ninja-sccache",
+            "displayName": "msvc-x86-release-ninja-sccache",
+            "description": "fresh-bonsai",
+            "inherits": "msvc-ninja-sccache",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "msvc-msbuild",
+            "description": "Visual Studio 18 2026 | MSBuild",
+            "hidden": true,
+            "generator": "Visual Studio 18 2026",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            },
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "cl.exe",
+                "FRESH_BONSAI_BUILD_BENCHMARKS": "OFF"
+            }
+        },
+        {
+            "name": "msvc-x64-debug-msbuild",
+            "displayName": "msvc-x64-debug-msbuild",
+            "description": "fresh-bonsai",
+            "inherits": "msvc-msbuild",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_CONFIGURATION_TYPES": "Debug;Release"
+            }
+        },
+        {
+            "name": "msvc-x64-release-msbuild",
+            "displayName": "msvc-x64-release-msbuild",
+            "description": "fresh-bonsai",
+            "inherits": "msvc-msbuild",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_CONFIGURATION_TYPES": "Debug;Release"
+            }
+        },
+        {
+            "name": "msvc-x86-debug-msbuild",
+            "displayName": "msvc-x86-debug-msbuild",
+            "description": "fresh-bonsai",
+            "inherits": "msvc-msbuild",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_CONFIGURATION_TYPES": "Debug;Release"
+            }
+        },
+        {
+            "name": "msvc-x86-release-msbuild",
+            "displayName": "msvc-x86-release-msbuild",
+            "description": "fresh-bonsai",
+            "inherits": "msvc-msbuild",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_CONFIGURATION_TYPES": "Debug;Release"
+            }
+        },
+        {
+            "name": "ucrt64-clang",
+            "description": "MSYS2 UCRT64 clang | Ninja",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            },
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "MSYS2_UCRT64_COMPILER_KIND": "clang",
+                "FRESH_BONSAI_BUILD_APP": "ON"
+            },
+            "toolchainFile": "${sourceDir}/cmake/toolchains/msys2-ucrt64.cmake"
+        },
+        {
+            "name": "ucrt64-clang-sccache",
+            "description": "MSYS2 UCRT64 clang | Ninja",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            },
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "MSYS2_UCRT64_COMPILER_KIND": "clang",
+                "FRESH_BONSAI_BUILD_APP": "ON",
+                "CMAKE_C_COMPILER_LAUNCHER": "sccache"
+            },
+            "toolchainFile": "${sourceDir}/cmake/toolchains/msys2-ucrt64.cmake"
+        },
+        {
+            "name": "ucrt64-clang-ccache",
+            "description": "MSYS2 UCRT64 clang | Ninja",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            },
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "MSYS2_UCRT64_COMPILER_KIND": "clang",
+                "FRESH_BONSAI_BUILD_APP": "ON",
+                "CMAKE_C_COMPILER_LAUNCHER": "ccache"
+            },
+            "toolchainFile": "${sourceDir}/cmake/toolchains/msys2-ucrt64.cmake"
+        },
+        {
+            "name": "ucrt64-gcc",
+            "description": "MSYS2 UCRT64 gcc | Ninja",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            },
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "MSYS2_UCRT64_COMPILER_KIND": "gcc",
+                "FRESH_BONSAI_BUILD_APP": "ON"
+            },
+            "toolchainFile": "${sourceDir}/cmake/toolchains/msys2-ucrt64.cmake"
+        },
+        {
+            "name": "ucrt64-gcc-sccache",
+            "description": "MSYS2 UCRT64 gcc | Ninja",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            },
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "MSYS2_UCRT64_COMPILER_KIND": "gcc",
+                "FRESH_BONSAI_BUILD_APP": "ON",
+                "CMAKE_C_COMPILER_LAUNCHER": "sccache"
+            },
+            "toolchainFile": "${sourceDir}/cmake/toolchains/msys2-ucrt64.cmake"
+        },
+        {
+            "name": "ucrt64-gcc-ccache",
+            "description": "MSYS2 UCRT64 gcc | Ninja",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            },
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "MSYS2_UCRT64_COMPILER_KIND": "gcc",
+                "FRESH_BONSAI_BUILD_APP": "ON",
+                "CMAKE_C_COMPILER_LAUNCHER": "ccache"
+            },
+            "toolchainFile": "${sourceDir}/cmake/toolchains/msys2-ucrt64.cmake"
+        },
+        {
+            "name": "ucrt64-clang-x64-debug-ninja",
+            "displayName": "ucrt64-clang-x64-debug-ninja",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-clang",
             "architecture": {
                 "value": "x64",
                 "strategy": "external"
@@ -240,12 +339,298 @@
             }
         },
         {
-            "name": "msys2-ucrt64-clang-x64-release-ccache-windows",
-            "displayName": "msys2-ucrt64-clang-x64-release-ccache-windows",
-            "description": "MSYS2 UCRT64 Clang | Need Ccache",
-            "inherits": "msys2-ucrt64-clang-ccache",
+            "name": "ucrt64-clang-x64-debug-ninja-sccache",
+            "displayName": "ucrt64-clang-x64-debug-ninja-sccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-clang-sccache",
             "architecture": {
                 "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ucrt64-clang-x64-debug-ninja-ccache",
+            "displayName": "ucrt64-clang-x64-debug-ninja-ccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-clang-ccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ucrt64-clang-x64-release-ninja",
+            "displayName": "ucrt64-clang-x64-release-ninja",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-clang",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ucrt64-clang-x64-release-ninja-sccache",
+            "displayName": "ucrt64-clang-x64-release-ninja-sccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-clang-sccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ucrt64-clang-x64-release-ninja-ccache",
+            "displayName": "ucrt64-clang-x64-release-ninja-ccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-clang-ccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ucrt64-clang-x86-debug-ninja",
+            "displayName": "ucrt64-clang-x86-debug-ninja",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-clang",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ucrt64-clang-x86-debug-ninja-sccache",
+            "displayName": "ucrt64-clang-x86-debug-ninja-sccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-clang-sccache",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ucrt64-clang-x86-debug-ninja-ccache",
+            "displayName": "ucrt64-clang-x86-debug-ninja-ccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-clang-ccache",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ucrt64-clang-x86-release-ninja",
+            "displayName": "ucrt64-clang-x86-release-ninja",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-clang",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ucrt64-clang-x86-release-ninja-sccache",
+            "displayName": "ucrt64-clang-x86-release-ninja-sccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-clang-sccache",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ucrt64-clang-x86-release-ninja-ccache",
+            "displayName": "ucrt64-clang-x86-release-ninja-ccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-clang-ccache",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ucrt64-gcc-x64-debug-ninja",
+            "displayName": "ucrt64-gcc-x64-debug-ninja",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-gcc",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ucrt64-gcc-x64-debug-ninja-sccache",
+            "displayName": "ucrt64-gcc-x64-debug-ninja-sccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-gcc-sccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ucrt64-gcc-x64-debug-ninja-ccache",
+            "displayName": "ucrt64-gcc-x64-debug-ninja-ccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-gcc-ccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ucrt64-gcc-x64-release-ninja",
+            "displayName": "ucrt64-gcc-x64-release-ninja",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-gcc",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ucrt64-gcc-x64-release-ninja-sccache",
+            "displayName": "ucrt64-gcc-x64-release-ninja-sccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-gcc-sccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ucrt64-gcc-x64-release-ninja-ccache",
+            "displayName": "ucrt64-gcc-x64-release-ninja-ccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-gcc-ccache",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ucrt64-gcc-x86-debug-ninja",
+            "displayName": "ucrt64-gcc-x86-debug-ninja",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-gcc",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ucrt64-gcc-x86-debug-ninja-sccache",
+            "displayName": "ucrt64-gcc-x86-debug-ninja-sccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-gcc-sccache",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ucrt64-gcc-x86-debug-ninja-ccache",
+            "displayName": "ucrt64-gcc-x86-debug-ninja-ccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-gcc-ccache",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ucrt64-gcc-x86-release-ninja",
+            "displayName": "ucrt64-gcc-x86-release-ninja",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-gcc",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ucrt64-gcc-x86-release-ninja-sccache",
+            "displayName": "ucrt64-gcc-x86-release-ninja-sccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-gcc-sccache",
+            "architecture": {
+                "value": "x86",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ucrt64-gcc-x86-release-ninja-ccache",
+            "displayName": "ucrt64-gcc-x86-release-ninja-ccache",
+            "description": "fresh-bonsai",
+            "inherits": "ucrt64-gcc-ccache",
+            "architecture": {
+                "value": "x86",
                 "strategy": "external"
             },
             "cacheVariables": {
@@ -255,16 +640,1036 @@
     ],
     "buildPresets": [
         {
-            "name": "msvc-x64-debug",
-            "description": "",
-            "displayName": "",
-            "configurePreset": "msvc-x64-debug-windows"
+            "name": "msvc-x64-debug-ninja",
+            "configurePreset": "msvc-x64-debug-ninja"
         },
         {
-            "name": "msys2-ucrt64-clang-release",
-            "description": "",
-            "displayName": "",
-            "configurePreset": "msys2-ucrt64-clang-x64-release-windows"
+            "name": "msvc-x64-debug-ninja-sccache",
+            "configurePreset": "msvc-x64-debug-ninja-sccache"
+        },
+        {
+            "name": "msvc-x64-release-ninja",
+            "configurePreset": "msvc-x64-release-ninja"
+        },
+        {
+            "name": "msvc-x64-release-ninja-sccache",
+            "configurePreset": "msvc-x64-release-ninja-sccache"
+        },
+        {
+            "name": "msvc-x86-debug-ninja",
+            "configurePreset": "msvc-x86-debug-ninja"
+        },
+        {
+            "name": "msvc-x86-debug-ninja-sccache",
+            "configurePreset": "msvc-x86-debug-ninja-sccache"
+        },
+        {
+            "name": "msvc-x86-release-ninja",
+            "configurePreset": "msvc-x86-release-ninja"
+        },
+        {
+            "name": "msvc-x86-release-ninja-sccache",
+            "configurePreset": "msvc-x86-release-ninja-sccache"
+        },
+        {
+            "name": "msvc-x64-debug-msbuild",
+            "configurePreset": "msvc-x64-debug-msbuild",
+            "configuration": "Debug"
+        },
+        {
+            "name": "msvc-x64-release-msbuild",
+            "configurePreset": "msvc-x64-release-msbuild",
+            "configuration": "Release"
+        },
+        {
+            "name": "msvc-x86-debug-msbuild",
+            "configurePreset": "msvc-x86-debug-msbuild",
+            "configuration": "Debug"
+        },
+        {
+            "name": "msvc-x86-release-msbuild",
+            "configurePreset": "msvc-x86-release-msbuild",
+            "configuration": "Release"
+        },
+        {
+            "name": "ucrt64-clang-x64-debug-ninja",
+            "configurePreset": "ucrt64-clang-x64-debug-ninja"
+        },
+        {
+            "name": "ucrt64-clang-x64-debug-ninja-sccache",
+            "configurePreset": "ucrt64-clang-x64-debug-ninja-sccache"
+        },
+        {
+            "name": "ucrt64-clang-x64-debug-ninja-ccache",
+            "configurePreset": "ucrt64-clang-x64-debug-ninja-ccache"
+        },
+        {
+            "name": "ucrt64-clang-x64-release-ninja",
+            "configurePreset": "ucrt64-clang-x64-release-ninja"
+        },
+        {
+            "name": "ucrt64-clang-x64-release-ninja-sccache",
+            "configurePreset": "ucrt64-clang-x64-release-ninja-sccache"
+        },
+        {
+            "name": "ucrt64-clang-x64-release-ninja-ccache",
+            "configurePreset": "ucrt64-clang-x64-release-ninja-ccache"
+        },
+        {
+            "name": "ucrt64-clang-x86-debug-ninja",
+            "configurePreset": "ucrt64-clang-x86-debug-ninja"
+        },
+        {
+            "name": "ucrt64-clang-x86-debug-ninja-sccache",
+            "configurePreset": "ucrt64-clang-x86-debug-ninja-sccache"
+        },
+        {
+            "name": "ucrt64-clang-x86-debug-ninja-ccache",
+            "configurePreset": "ucrt64-clang-x86-debug-ninja-ccache"
+        },
+        {
+            "name": "ucrt64-clang-x86-release-ninja",
+            "configurePreset": "ucrt64-clang-x86-release-ninja"
+        },
+        {
+            "name": "ucrt64-clang-x86-release-ninja-sccache",
+            "configurePreset": "ucrt64-clang-x86-release-ninja-sccache"
+        },
+        {
+            "name": "ucrt64-clang-x86-release-ninja-ccache",
+            "configurePreset": "ucrt64-clang-x86-release-ninja-ccache"
+        },
+        {
+            "name": "ucrt64-gcc-x64-debug-ninja",
+            "configurePreset": "ucrt64-gcc-x64-debug-ninja"
+        },
+        {
+            "name": "ucrt64-gcc-x64-debug-ninja-sccache",
+            "configurePreset": "ucrt64-gcc-x64-debug-ninja-sccache"
+        },
+        {
+            "name": "ucrt64-gcc-x64-debug-ninja-ccache",
+            "configurePreset": "ucrt64-gcc-x64-debug-ninja-ccache"
+        },
+        {
+            "name": "ucrt64-gcc-x64-release-ninja",
+            "configurePreset": "ucrt64-gcc-x64-release-ninja"
+        },
+        {
+            "name": "ucrt64-gcc-x64-release-ninja-sccache",
+            "configurePreset": "ucrt64-gcc-x64-release-ninja-sccache"
+        },
+        {
+            "name": "ucrt64-gcc-x64-release-ninja-ccache",
+            "configurePreset": "ucrt64-gcc-x64-release-ninja-ccache"
+        },
+        {
+            "name": "ucrt64-gcc-x86-debug-ninja",
+            "configurePreset": "ucrt64-gcc-x86-debug-ninja"
+        },
+        {
+            "name": "ucrt64-gcc-x86-debug-ninja-sccache",
+            "configurePreset": "ucrt64-gcc-x86-debug-ninja-sccache"
+        },
+        {
+            "name": "ucrt64-gcc-x86-debug-ninja-ccache",
+            "configurePreset": "ucrt64-gcc-x86-debug-ninja-ccache"
+        },
+        {
+            "name": "ucrt64-gcc-x86-release-ninja",
+            "configurePreset": "ucrt64-gcc-x86-release-ninja"
+        },
+        {
+            "name": "ucrt64-gcc-x86-release-ninja-sccache",
+            "configurePreset": "ucrt64-gcc-x86-release-ninja-sccache"
+        },
+        {
+            "name": "ucrt64-gcc-x86-release-ninja-ccache",
+            "configurePreset": "ucrt64-gcc-x86-release-ninja-ccache"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "ctest-base",
+            "hidden": true,
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error",
+                "stopOnFailure": false,
+                "timeout": 120
+            }
+        },
+        {
+            "name": "msvc-x64-debug-ninja",
+            "configurePreset": "msvc-x64-debug-ninja",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "msvc-x64-debug-ninja-sccache",
+            "configurePreset": "msvc-x64-debug-ninja-sccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "msvc-x64-release-ninja",
+            "configurePreset": "msvc-x64-release-ninja",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "msvc-x64-release-ninja-sccache",
+            "configurePreset": "msvc-x64-release-ninja-sccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "msvc-x86-debug-ninja",
+            "configurePreset": "msvc-x86-debug-ninja",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "msvc-x86-debug-ninja-sccache",
+            "configurePreset": "msvc-x86-debug-ninja-sccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "msvc-x86-release-ninja",
+            "configurePreset": "msvc-x86-release-ninja",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "msvc-x86-release-ninja-sccache",
+            "configurePreset": "msvc-x86-release-ninja-sccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "msvc-x64-debug-msbuild",
+            "configurePreset": "msvc-x64-debug-msbuild",
+            "inherits": "ctest-base",
+            "configuration": "Debug"
+        },
+        {
+            "name": "msvc-x64-release-msbuild",
+            "configurePreset": "msvc-x64-release-msbuild",
+            "inherits": "ctest-base",
+            "configuration": "Release"
+        },
+        {
+            "name": "msvc-x86-debug-msbuild",
+            "configurePreset": "msvc-x86-debug-msbuild",
+            "inherits": "ctest-base",
+            "configuration": "Debug"
+        },
+        {
+            "name": "msvc-x86-release-msbuild",
+            "configurePreset": "msvc-x86-release-msbuild",
+            "inherits": "ctest-base",
+            "configuration": "Release"
+        },
+        {
+            "name": "ucrt64-clang-x64-debug-ninja",
+            "configurePreset": "ucrt64-clang-x64-debug-ninja",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-clang-x64-debug-ninja-sccache",
+            "configurePreset": "ucrt64-clang-x64-debug-ninja-sccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-clang-x64-debug-ninja-ccache",
+            "configurePreset": "ucrt64-clang-x64-debug-ninja-ccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-clang-x64-release-ninja",
+            "configurePreset": "ucrt64-clang-x64-release-ninja",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-clang-x64-release-ninja-sccache",
+            "configurePreset": "ucrt64-clang-x64-release-ninja-sccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-clang-x64-release-ninja-ccache",
+            "configurePreset": "ucrt64-clang-x64-release-ninja-ccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-clang-x86-debug-ninja",
+            "configurePreset": "ucrt64-clang-x86-debug-ninja",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-clang-x86-debug-ninja-sccache",
+            "configurePreset": "ucrt64-clang-x86-debug-ninja-sccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-clang-x86-debug-ninja-ccache",
+            "configurePreset": "ucrt64-clang-x86-debug-ninja-ccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-clang-x86-release-ninja",
+            "configurePreset": "ucrt64-clang-x86-release-ninja",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-clang-x86-release-ninja-sccache",
+            "configurePreset": "ucrt64-clang-x86-release-ninja-sccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-clang-x86-release-ninja-ccache",
+            "configurePreset": "ucrt64-clang-x86-release-ninja-ccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-gcc-x64-debug-ninja",
+            "configurePreset": "ucrt64-gcc-x64-debug-ninja",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-gcc-x64-debug-ninja-sccache",
+            "configurePreset": "ucrt64-gcc-x64-debug-ninja-sccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-gcc-x64-debug-ninja-ccache",
+            "configurePreset": "ucrt64-gcc-x64-debug-ninja-ccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-gcc-x64-release-ninja",
+            "configurePreset": "ucrt64-gcc-x64-release-ninja",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-gcc-x64-release-ninja-sccache",
+            "configurePreset": "ucrt64-gcc-x64-release-ninja-sccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-gcc-x64-release-ninja-ccache",
+            "configurePreset": "ucrt64-gcc-x64-release-ninja-ccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-gcc-x86-debug-ninja",
+            "configurePreset": "ucrt64-gcc-x86-debug-ninja",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-gcc-x86-debug-ninja-sccache",
+            "configurePreset": "ucrt64-gcc-x86-debug-ninja-sccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-gcc-x86-debug-ninja-ccache",
+            "configurePreset": "ucrt64-gcc-x86-debug-ninja-ccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-gcc-x86-release-ninja",
+            "configurePreset": "ucrt64-gcc-x86-release-ninja",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-gcc-x86-release-ninja-sccache",
+            "configurePreset": "ucrt64-gcc-x86-release-ninja-sccache",
+            "inherits": "ctest-base"
+        },
+        {
+            "name": "ucrt64-gcc-x86-release-ninja-ccache",
+            "configurePreset": "ucrt64-gcc-x86-release-ninja-ccache",
+            "inherits": "ctest-base"
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "workflow-msvc-x64-debug-ninja",
+            "displayName": "wf-msvc-x64-debug-ninja",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "msvc-x64-debug-ninja"
+                },
+                {
+                    "type": "build",
+                    "name": "msvc-x64-debug-ninja"
+                },
+                {
+                    "type": "test",
+                    "name": "msvc-x64-debug-ninja"
+                }
+            ]
+        },
+        {
+            "name": "workflow-msvc-x64-debug-ninja-sccache",
+            "displayName": "wf-msvc-x64-debug-ninja-sccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "msvc-x64-debug-ninja-sccache"
+                },
+                {
+                    "type": "build",
+                    "name": "msvc-x64-debug-ninja-sccache"
+                },
+                {
+                    "type": "test",
+                    "name": "msvc-x64-debug-ninja-sccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-msvc-x64-release-ninja",
+            "displayName": "wf-msvc-x64-release-ninja",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "msvc-x64-release-ninja"
+                },
+                {
+                    "type": "build",
+                    "name": "msvc-x64-release-ninja"
+                },
+                {
+                    "type": "test",
+                    "name": "msvc-x64-release-ninja"
+                }
+            ]
+        },
+        {
+            "name": "workflow-msvc-x64-release-ninja-sccache",
+            "displayName": "wf-msvc-x64-release-ninja-sccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "msvc-x64-release-ninja-sccache"
+                },
+                {
+                    "type": "build",
+                    "name": "msvc-x64-release-ninja-sccache"
+                },
+                {
+                    "type": "test",
+                    "name": "msvc-x64-release-ninja-sccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-msvc-x86-debug-ninja",
+            "displayName": "wf-msvc-x86-debug-ninja",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "msvc-x86-debug-ninja"
+                },
+                {
+                    "type": "build",
+                    "name": "msvc-x86-debug-ninja"
+                },
+                {
+                    "type": "test",
+                    "name": "msvc-x86-debug-ninja"
+                }
+            ]
+        },
+        {
+            "name": "workflow-msvc-x86-debug-ninja-sccache",
+            "displayName": "wf-msvc-x86-debug-ninja-sccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "msvc-x86-debug-ninja-sccache"
+                },
+                {
+                    "type": "build",
+                    "name": "msvc-x86-debug-ninja-sccache"
+                },
+                {
+                    "type": "test",
+                    "name": "msvc-x86-debug-ninja-sccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-msvc-x86-release-ninja",
+            "displayName": "wf-msvc-x86-release-ninja",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "msvc-x86-release-ninja"
+                },
+                {
+                    "type": "build",
+                    "name": "msvc-x86-release-ninja"
+                },
+                {
+                    "type": "test",
+                    "name": "msvc-x86-release-ninja"
+                }
+            ]
+        },
+        {
+            "name": "workflow-msvc-x86-release-ninja-sccache",
+            "displayName": "wf-msvc-x86-release-ninja-sccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "msvc-x86-release-ninja-sccache"
+                },
+                {
+                    "type": "build",
+                    "name": "msvc-x86-release-ninja-sccache"
+                },
+                {
+                    "type": "test",
+                    "name": "msvc-x86-release-ninja-sccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-msvc-x64-debug-msbuild",
+            "displayName": "wf-msvc-x64-debug-msbuild",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "msvc-x64-debug-msbuild"
+                },
+                {
+                    "type": "build",
+                    "name": "msvc-x64-debug-msbuild"
+                },
+                {
+                    "type": "test",
+                    "name": "msvc-x64-debug-msbuild"
+                }
+            ]
+        },
+        {
+            "name": "workflow-msvc-x64-release-msbuild",
+            "displayName": "wf-msvc-x64-release-msbuild",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "msvc-x64-release-msbuild"
+                },
+                {
+                    "type": "build",
+                    "name": "msvc-x64-release-msbuild"
+                },
+                {
+                    "type": "test",
+                    "name": "msvc-x64-release-msbuild"
+                }
+            ]
+        },
+        {
+            "name": "workflow-msvc-x86-debug-msbuild",
+            "displayName": "wf-msvc-x86-debug-msbuild",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "msvc-x86-debug-msbuild"
+                },
+                {
+                    "type": "build",
+                    "name": "msvc-x86-debug-msbuild"
+                },
+                {
+                    "type": "test",
+                    "name": "msvc-x86-debug-msbuild"
+                }
+            ]
+        },
+        {
+            "name": "workflow-msvc-x86-release-msbuild",
+            "displayName": "wf-msvc-x86-release-msbuild",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "msvc-x86-release-msbuild"
+                },
+                {
+                    "type": "build",
+                    "name": "msvc-x86-release-msbuild"
+                },
+                {
+                    "type": "test",
+                    "name": "msvc-x86-release-msbuild"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-clang-x64-debug-ninja",
+            "displayName": "wf-ucrt64-clang-x64-debug-ninja",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-clang-x64-debug-ninja"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-clang-x64-debug-ninja"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-clang-x64-debug-ninja"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-clang-x64-debug-ninja-sccache",
+            "displayName": "wf-ucrt64-clang-x64-debug-ninja-sccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-clang-x64-debug-ninja-sccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-clang-x64-debug-ninja-sccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-clang-x64-debug-ninja-sccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-clang-x64-debug-ninja-ccache",
+            "displayName": "wf-ucrt64-clang-x64-debug-ninja-ccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-clang-x64-debug-ninja-ccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-clang-x64-debug-ninja-ccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-clang-x64-debug-ninja-ccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-clang-x64-release-ninja",
+            "displayName": "wf-ucrt64-clang-x64-release-ninja",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-clang-x64-release-ninja"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-clang-x64-release-ninja"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-clang-x64-release-ninja"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-clang-x64-release-ninja-sccache",
+            "displayName": "wf-ucrt64-clang-x64-release-ninja-sccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-clang-x64-release-ninja-sccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-clang-x64-release-ninja-sccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-clang-x64-release-ninja-sccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-clang-x64-release-ninja-ccache",
+            "displayName": "wf-ucrt64-clang-x64-release-ninja-ccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-clang-x64-release-ninja-ccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-clang-x64-release-ninja-ccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-clang-x64-release-ninja-ccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-clang-x86-debug-ninja",
+            "displayName": "wf-ucrt64-clang-x86-debug-ninja",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-clang-x86-debug-ninja"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-clang-x86-debug-ninja"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-clang-x86-debug-ninja"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-clang-x86-debug-ninja-sccache",
+            "displayName": "wf-ucrt64-clang-x86-debug-ninja-sccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-clang-x86-debug-ninja-sccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-clang-x86-debug-ninja-sccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-clang-x86-debug-ninja-sccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-clang-x86-debug-ninja-ccache",
+            "displayName": "wf-ucrt64-clang-x86-debug-ninja-ccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-clang-x86-debug-ninja-ccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-clang-x86-debug-ninja-ccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-clang-x86-debug-ninja-ccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-clang-x86-release-ninja",
+            "displayName": "wf-ucrt64-clang-x86-release-ninja",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-clang-x86-release-ninja"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-clang-x86-release-ninja"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-clang-x86-release-ninja"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-clang-x86-release-ninja-sccache",
+            "displayName": "wf-ucrt64-clang-x86-release-ninja-sccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-clang-x86-release-ninja-sccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-clang-x86-release-ninja-sccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-clang-x86-release-ninja-sccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-clang-x86-release-ninja-ccache",
+            "displayName": "wf-ucrt64-clang-x86-release-ninja-ccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-clang-x86-release-ninja-ccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-clang-x86-release-ninja-ccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-clang-x86-release-ninja-ccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-gcc-x64-debug-ninja",
+            "displayName": "wf-ucrt64-gcc-x64-debug-ninja",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-gcc-x64-debug-ninja"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-gcc-x64-debug-ninja"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-gcc-x64-debug-ninja"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-gcc-x64-debug-ninja-sccache",
+            "displayName": "wf-ucrt64-gcc-x64-debug-ninja-sccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-gcc-x64-debug-ninja-sccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-gcc-x64-debug-ninja-sccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-gcc-x64-debug-ninja-sccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-gcc-x64-debug-ninja-ccache",
+            "displayName": "wf-ucrt64-gcc-x64-debug-ninja-ccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-gcc-x64-debug-ninja-ccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-gcc-x64-debug-ninja-ccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-gcc-x64-debug-ninja-ccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-gcc-x64-release-ninja",
+            "displayName": "wf-ucrt64-gcc-x64-release-ninja",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-gcc-x64-release-ninja"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-gcc-x64-release-ninja"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-gcc-x64-release-ninja"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-gcc-x64-release-ninja-sccache",
+            "displayName": "wf-ucrt64-gcc-x64-release-ninja-sccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-gcc-x64-release-ninja-sccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-gcc-x64-release-ninja-sccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-gcc-x64-release-ninja-sccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-gcc-x64-release-ninja-ccache",
+            "displayName": "wf-ucrt64-gcc-x64-release-ninja-ccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-gcc-x64-release-ninja-ccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-gcc-x64-release-ninja-ccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-gcc-x64-release-ninja-ccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-gcc-x86-debug-ninja",
+            "displayName": "wf-ucrt64-gcc-x86-debug-ninja",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-gcc-x86-debug-ninja"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-gcc-x86-debug-ninja"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-gcc-x86-debug-ninja"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-gcc-x86-debug-ninja-sccache",
+            "displayName": "wf-ucrt64-gcc-x86-debug-ninja-sccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-gcc-x86-debug-ninja-sccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-gcc-x86-debug-ninja-sccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-gcc-x86-debug-ninja-sccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-gcc-x86-debug-ninja-ccache",
+            "displayName": "wf-ucrt64-gcc-x86-debug-ninja-ccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-gcc-x86-debug-ninja-ccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-gcc-x86-debug-ninja-ccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-gcc-x86-debug-ninja-ccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-gcc-x86-release-ninja",
+            "displayName": "wf-ucrt64-gcc-x86-release-ninja",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-gcc-x86-release-ninja"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-gcc-x86-release-ninja"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-gcc-x86-release-ninja"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-gcc-x86-release-ninja-sccache",
+            "displayName": "wf-ucrt64-gcc-x86-release-ninja-sccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-gcc-x86-release-ninja-sccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-gcc-x86-release-ninja-sccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-gcc-x86-release-ninja-sccache"
+                }
+            ]
+        },
+        {
+            "name": "workflow-ucrt64-gcc-x86-release-ninja-ccache",
+            "displayName": "wf-ucrt64-gcc-x86-release-ninja-ccache",
+            "description": "configure / build / test",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "ucrt64-gcc-x86-release-ninja-ccache"
+                },
+                {
+                    "type": "build",
+                    "name": "ucrt64-gcc-x86-release-ninja-ccache"
+                },
+                {
+                    "type": "test",
+                    "name": "ucrt64-gcc-x86-release-ninja-ccache"
+                }
+            ]
         }
     ]
 }

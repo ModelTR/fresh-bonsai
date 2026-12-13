@@ -1,6 +1,3 @@
 # fresh-bonsai
-A randomly generated ASCII art bonsai, arising from few simple objects.
+A randomly generated ASCII art bonsai.
 
-
-# TODO
-- [ ] Hot reload functionality needed.
