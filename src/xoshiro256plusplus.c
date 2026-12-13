@@ -24,18 +24,68 @@
  * (next -> xoshiro256plusplus_next).  The reference code expects the embedder
  * to seed the state; xoshiro256plusplus_seed() does so with SplitMix64, as
  * recommended on the reference page.
+ *
+ * The state is thread-local: every thread owns an independent stream, so
+ * concurrent next()/jump() calls from different threads never race.  A thread
+ * that has not been seeded yet seeds itself on first use from its own
+ * thread-local address and the current time; call xoshiro256plusplus_seed()
+ * at the start of a thread to make that thread's stream reproducible.
  */
-#include "xoshiro256plusplus.h"
+#include "include/xoshiro256plusplus.h"
 
 #include <stdint.h>
+#include <time.h>
+
+/* One independent 256-bit state per thread. */
+#if defined(_MSC_VER)
+#  define XOSHIRO256PP_THREAD_LOCAL __declspec(thread)
+#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+#  define XOSHIRO256PP_THREAD_LOCAL _Thread_local
+#else
+#  define XOSHIRO256PP_THREAD_LOCAL __thread
+#endif
 
 static inline uint64_t rotl(const uint64_t x, int k) {
 	return (x << k) | (x >> (64 - k));
 }
 
-static uint64_t s[4];
+static XOSHIRO256PP_THREAD_LOCAL uint64_t s[4];
+
+/* 0 until this thread is seeded.  xoshiro256++ never reaches the all-zero
+ * state, so plain zero-initialised storage is not a valid stream. */
+static XOSHIRO256PP_THREAD_LOCAL int seeded;
+
+/* SplitMix64, as suggested by the reference page: use a 64-bit seed to fill
+ * the 256-bit state so it is never all-zero. */
+static uint64_t splitmix64_next(uint64_t *state) {
+	uint64_t z = (*state += UINT64_C(0x9e3779b97f4a7c15));
+	z = (z ^ (z >> 30)) * UINT64_C(0xbf58476d1ce4e5b9);
+	z = (z ^ (z >> 27)) * UINT64_C(0x94d049bb133111eb);
+	return z ^ (z >> 31);
+}
+
+static void seed_state(uint64_t seed) {
+	uint64_t state = seed;
+	for (int i = 0; i < 4; i++)
+		s[i] = splitmix64_next(&state);
+	seeded = 1;
+}
+
+/* The all-zero state is absorbing (it would return 0 forever), so a thread
+ * that never calls seed() must be given a non-zero one.  The thread-local
+ * address differs between threads; mixing in the clock also separates the
+ * first thread of successive runs when that address happens to repeat. */
+static void ensure_seeded(void) {
+	if (!seeded) {
+		uint64_t entropy = (uint64_t)(uintptr_t)&s;
+		entropy ^= (uint64_t)time(NULL);
+		seed_state(entropy);
+	}
+}
 
 uint64_t xoshiro256plusplus_next(void) {
+	ensure_seeded();
+
 	const uint64_t result = rotl(s[0] + s[3], 23) + s[0];
 
 	const uint64_t t = s[1] << 17;
@@ -58,6 +108,8 @@ void xoshiro256plusplus_jump(void) {
 		0x180ec6d33cfd0aba, 0xd5a61266f0c9392c,
 		0xa9582618e03fc9aa, 0x39abdc4529b1661c
 	};
+
+	ensure_seeded();
 
 	uint64_t s0 = 0;
 	uint64_t s1 = 0;
@@ -87,6 +139,8 @@ void xoshiro256plusplus_long_jump(void) {
 		0x77710069854ee241, 0x39109bb02acbe635
 	};
 
+	ensure_seeded();
+
 	uint64_t s0 = 0;
 	uint64_t s1 = 0;
 	uint64_t s2 = 0;
@@ -108,17 +162,4 @@ void xoshiro256plusplus_long_jump(void) {
 	s[3] = s3;
 }
 
-/* SplitMix64, as suggested by the reference page: use a 64-bit seed to fill
- * the 256-bit state so it is never all-zero. */
-static uint64_t splitmix64_next(uint64_t *state) {
-	uint64_t z = (*state += UINT64_C(0x9e3779b97f4a7c15));
-	z = (z ^ (z >> 30)) * UINT64_C(0xbf58476d1ce4e5b9);
-	z = (z ^ (z >> 27)) * UINT64_C(0x94d049bb133111eb);
-	return z ^ (z >> 31);
-}
-
-void xoshiro256plusplus_seed(uint64_t seed) {
-	uint64_t state = seed;
-	for (int i = 0; i < 4; i++)
-		s[i] = splitmix64_next(&state);
-}
+void xoshiro256plusplus_seed(uint64_t seed) { seed_state(seed); }

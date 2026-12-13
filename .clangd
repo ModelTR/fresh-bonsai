@@ -1,8 +1,11 @@
 CompileFlags:
   CompilationDatabase: build/
   Add:
-    - -xc
     - -std=c17
+    - -DNCURSES_STATIC
+    - -DNCURSES_WIDECHAR
+    - -isystem
+    - C:/msys64/ucrt64/include/ncursesw
 
 Index:
   Background: Build

@@ -17,7 +17,7 @@
 #include <string.h>
 
 UBENCH(string, run) {
-	int res = run(0);
+	int res = run_headless(0);
 	UBENCH_DO_NOTHING(&res);
 }
 
@@ -47,6 +47,6 @@ int main(int argc, const char *const argv[]) {
 
 	int rc = ubench_main(argc, argv);
 	/* Give the terminal back after the run (no-op if curses never started). */
-	finish();
+	endwin();
 	return rc;
 }
